@@ -1,0 +1,19 @@
+services:
+  yolo-lab:
+    build: 
+      context: .
+      network: host
+    image: yolo-lab:latest
+    container_name: yolo-lab
+    runtime: nvidia # Critical for GPU access on Jetson
+    network_mode: host # Easiest network setup for Jetson dev, allows access to all ports
+    devices:
+      - /dev/video0:/dev/video0
+    working_dir: /workspace
+    volumes:
+      - .:/workspace # Mount current directory to /workspace
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' --NotebookApp.password=''
